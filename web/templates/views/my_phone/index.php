@@ -233,6 +233,9 @@ if ($isFaxUser && ($currentTab ?? '') === 'voicemail') {
                     <button type="button" onclick="setMyPhoneFilter('missed')" class="btn btn-xs <?php echo $filter === 'missed' ? 'btn-primary' : 'btn-ghost'; ?> u-r-8 u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
                         <i class="fas fa-phone-slash u-danger"></i> <?php echo t('my_phone.filter_missed'); ?>
                     </button>
+                    <button type="button" onclick="setMyPhoneFilter('recorded')" class="btn btn-xs <?php echo $filter === 'recorded' ? 'btn-primary' : 'btn-ghost'; ?> u-r-8 u-fw-600 u-d-inline-flex u-ai-center u-gap-4">
+                        <i class="fas fa-file-audio u-primary"></i> <?php echo t('my_phone.filter_recorded'); ?>
+                    </button>
                 </div>
 
                 <!-- Search box -->

@@ -97,6 +97,8 @@ $is_collapsed_cookie = isset($_COOKIE['sidebar_collapsed']) && $_COOKIE['sidebar
     $hasOps = false;
     $hasSettings = false;
     $forcedSection = null;
+    require_once __DIR__ . '/../src/services/PhoneNavigationService.php';
+    $phoneNavBadges = PhoneNavigationService::badges($user ?? []);
     foreach (require __DIR__ . '/sidebar_menu.php' as $group) {
         $items = array_filter($group['items'], fn($item) => $item['show']);
         if (!$items) {
@@ -151,6 +153,7 @@ $is_collapsed_cookie = isset($_COOKIE['sidebar_collapsed']) && $_COOKIE['sidebar
                         <li>
                             <a href="<?php echo $item['href']; ?>" class="nav-link <?php echo $is_active($item) ? 'active' : ''; ?>" title="<?php echo $sidebar_label($item['title'] ?? $item['label']); ?>">
                                 <?php echo $sidebar_icon($item); ?> <span class="nav-text"><?php echo $sidebar_label($item['label']); ?><?php echo !empty($item['experimental']) ? ' ' . uiExperimentalBadge() : ''; ?></span>
+                                <?php if (!empty($item['badge'])): ?><span class="nav-badge <?php echo htmlspecialchars((string) ($item['badge_class'] ?? '')); ?>"><?php echo (int) $item['badge']; ?></span><?php endif; ?>
                             </a>
                         </li>
                     <?php endforeach; ?>

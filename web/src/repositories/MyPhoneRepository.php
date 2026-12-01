@@ -296,6 +296,9 @@ class MyPhoneRepository extends BaseRepository
             if ($filter === 'missed' && $dir !== 'missed') {
                 continue;
             }
+            if ($filter === 'recorded' && trim((string) ($row['userfield'] ?? '')) === '') {
+                continue;
+            }
 
             // Extract party name:
             // For INCOMING calls, caller name is in clid ("Name" <num>).

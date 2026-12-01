@@ -98,6 +98,8 @@
     border: 0;
 }
 
+.top-bar-left { flex: 1 1 auto; min-width: 0; }
+
 .header-quick-dial-wrapper {
     position: relative;
     display: flex;

@@ -59,6 +59,8 @@ function setMyPhoneFilter(filterVal) {
 
 function callTargetNumber(number) {
     if (!number) return;
+    number = String(number).replace(/[^\d+*#]/g, "");
+    if (!number) return;
     const input = document.getElementById("header-quick-dial-input");
     if (input) {
         input.value = number;

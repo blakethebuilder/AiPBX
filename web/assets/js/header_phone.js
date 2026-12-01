@@ -1433,7 +1433,8 @@ function handleHeaderQuickDialInput(val) {
 function selectHeaderAutocomplete(ext) {
     const input = document.getElementById("header-quick-dial-input");
     const dropdown = document.getElementById("header-autocomplete-dropdown");
-    if (input) input.value = ext;
+    const target = String(ext || "").replace(/[^\d+*#]/g, "");
+    if (input) input.value = target;
     if (dropdown) dropdown.style.display = "none";
     headerQuickDialCall();
 }
@@ -1488,7 +1489,9 @@ function highlightHeaderAutocompleteItem(items) {
 
 function headerQuickDialCall(withVideo) {
     const input = document.getElementById("header-quick-dial-input");
-    const target = input ? input.value.trim() : "";
+    let target = input ? input.value.trim() : "";
+    target = target.replace(/[^\d+*#]/g, "");
+    if (input) input.value = target;
     if (!target) {
         if (window.notify) window.notify.warning(__('js.phone.enter_number'));
         return;

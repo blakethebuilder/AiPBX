@@ -115,7 +115,7 @@ class MyPhoneController extends BaseController
         }
 
         $filter = trim($_GET['filter'] ?? 'all');
-        if (!in_array($filter, ['all', 'in', 'out', 'missed'], true)) {
+        if (!in_array($filter, ['all', 'in', 'out', 'missed', 'recorded'], true)) {
             $filter = 'all';
         }
 

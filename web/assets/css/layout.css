@@ -389,3 +389,13 @@ html:not([data-theme="light"]) .brand-logo-dark { display: block !important; }
     100% { box-shadow: none; }
 }
 .aipbx-search-highlight { animation: aipbxHighlightPulse 2.4s ease-out; border-radius: 6px; }
+
+/* Small count badges on sidebar items (Call Logs / Voicemails). */
+.nav-badge {
+    margin-left: auto; min-width: 18px; padding: 1px 5px;
+    border-radius: 999px; background: var(--danger); color: #fff;
+    font-size: 10px; font-weight: 700; line-height: 1.5; text-align: center;
+}
+.nav-badge.is-danger { background: #ef4444; }
+.nav-badge.is-info { background: var(--primary); }
+.sidebar.collapsed .nav-badge { display: none; }

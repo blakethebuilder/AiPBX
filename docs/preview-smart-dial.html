@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Dial preview</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="../web/assets/css/variables.css">
+<link rel="stylesheet" href="../web/assets/css/style.css">
+<link rel="stylesheet" href="../web/assets/css/layout.css">
+<link rel="stylesheet" href="../web/assets/css/ui/topbar.css">
+<link rel="stylesheet" href="../web/assets/css/pages/my_phone.css">
+<style>
+    html, body { height: 100%; }
+    body { margin: 0; background: var(--bg-body); color: var(--text-main); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    .pv-shell { display: flex; width: 100%; min-height: 100vh; }
+    .pv-sidebar { width: 240px; flex: none; padding: 18px 12px; background: var(--bg-sidebar); border-right: 1px solid var(--border-color); }
+    .pv-brand { display: flex; align-items: center; gap: 9px; padding: 0 8px 20px; font-size: 15px; font-weight: 700; color: var(--text-main); }
+    .pv-brand i { color: #10b981; }
+    .pv-nav { display: flex; flex-direction: column; gap: 3px; }
+    .pv-nav a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; color: var(--text-muted); text-decoration: none; font-size: 13px; }
+    .pv-nav a i { width: 16px; text-align: center; font-size: 12px; }
+    .pv-nav a.is-active { background: var(--bg-card-hover); color: var(--text-main); font-weight: 600; }
+    .pv-nav .pv-badge { margin-left: auto; min-width: 18px; padding: 1px 5px; border-radius: 999px; background: var(--primary); color: #fff; font-size: 10px; font-weight: 700; text-align: center; }
+    .pv-main { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+    .pv-topbar { display: flex; align-items: center; gap: 14px; flex: none; height: 64px; padding: 0 20px; background: var(--bg-card); border-bottom: 1px solid var(--border-color); }
+    .pv-topbar-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
+    .pv-topbar-right { display: flex; align-items: center; gap: 14px; flex: none; color: var(--text-muted); font-size: 14px; }
+    .pv-status { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border-color); border-radius: 999px; font-size: 12px; color: var(--text-main); white-space: nowrap; }
+    .pv-status i { color: #10b981; font-size: 7px; }
+    .pv-avatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(16, 185, 129, 0.16); color: #10b981; font-size: 10px; font-weight: 700; }
+    .pv-content { padding: 20px; }
+    .pv-page-card { padding: 18px; }
+    .pv-page-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .pv-page-title { font-size: 22px; font-weight: 700; line-height: 1.15; }
+    .pv-page-sub { margin-top: 3px; color: var(--text-muted); font-size: 12px; }
+    .pv-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+    .pv-tab { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; color: var(--text-muted); font-size: 12.5px; }
+    .pv-tab.is-active { background: var(--bg-card-hover); color: var(--text-main); font-weight: 600; }
+    .pv-tab i { font-size: 11px; }
+    .pv-pane { margin-top: 16px; padding: 18px; }
+    .pv-page-card, .pv-pane { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 14px; }
+    @media (max-width: 1100px) {
+        .pv-sidebar { width: 210px; }
+        .pv-content { padding: 14px; }
+    }
+</style>
+</head>
+<body>
+<div class="pv-shell">
+    <aside class="pv-sidebar">
+        <div class="pv-brand"><i class="fas fa-phone-volume"></i> Smart PBX</div>
+        <nav class="pv-nav">
+            <a class="is-active" href="#"><i class="fas fa-phone-volume"></i> My Phone</a>
+            <a href="#"><i class="fas fa-bell"></i> Reminders</a>
+            <a href="#"><i class="fas fa-comments"></i> Chat</a>
+            <a href="#"><i class="fas fa-file-audio"></i> CDR Reports</a>
+            <a href="#"><i class="fas fa-address-book"></i> Phonebook</a>
+        </nav>
+    </aside>
+    <div class="pv-main">
+        <header class="pv-topbar">
+            <div class="pv-topbar-left">
+                <span class="pv-status"><i class="fas fa-circle"></i> Ext 1001</span>
+                <div class="header-quick-dial-wrapper">
+                    <input type="text" class="header-quick-dial-input" placeholder="Type a number or extension..." value="">
+                </div>
+            </div>
+            <div class="pv-topbar-right">
+                <i class="fas fa-bell"></i>
+                <span class="pv-avatar">BF</span>
+            </div>
+        </header>
+        <main class="pv-content">
+            <div class="pv-page-card">
+                <div class="pv-page-head">
+                    <div>
+                        <div class="pv-page-title">My Phone</div>
+                        <div class="pv-page-sub">Dial, search the directory and call in one place.</div>
+                    </div>
+                    <span class="dialer-own-status is-available"><span class="sd-presence-dot is-available"></span> Available</span>
+                </div>
+                <div class="pv-tabs">
+                    <span class="pv-tab is-active"><i class="fas fa-th"></i> Dialpad</span>
+                    <span class="pv-tab"><i class="fas fa-history"></i> Call History</span>
+                    <span class="pv-tab"><i class="fas fa-phone-alt"></i> Call Settings</span>
+                    <span class="pv-tab"><i class="fas fa-voicemail"></i> Voicemail</span>
+                </div>
+                <div class="pv-pane smart-dial-pane">
+                    <div class="smart-dial-layout">
+                        <section class="dialer-card">
+                            <div class="dialer-head">
+                                <div class="dialer-title">Dialpad</div>
+                                <span class="dialer-own-status is-available"><span class="sd-presence-dot is-available"></span> Available</span>
+                            </div>
+                            <div class="dialer-contact">
+                                <div class="dialer-contact-name">Jarred Brint</div>
+                                <div class="dialer-contact-meta">Ext 1002 · Available</div>
+                            </div>
+                            <input type="tel" class="dialer-number" value="011 555 0199" aria-label="Number to dial">
+                            <div class="dialer-keys">
+                                <button type="button" class="dialer-key"><span class="dialer-digit">1</span><span class="dialer-letters"></span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">2</span><span class="dialer-letters">ABC</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">3</span><span class="dialer-letters">DEF</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">4</span><span class="dialer-letters">GHI</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">5</span><span class="dialer-letters">JKL</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">6</span><span class="dialer-letters">MNO</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">7</span><span class="dialer-letters">PQRS</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">8</span><span class="dialer-letters">TUV</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">9</span><span class="dialer-letters">WXYZ</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">*</span><span class="dialer-letters"></span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">0</span><span class="dialer-letters">+</span></button>
+                                <button type="button" class="dialer-key"><span class="dialer-digit">#</span><span class="dialer-letters"></span></button>
+                            </div>
+                            <div class="dialer-actions">
+                                <button type="button" class="dialer-call"><i class="fas fa-phone"></i> Call</button>
+                                <button type="button" class="dialer-back"><i class="fas fa-delete-left"></i></button>
+                            </div>
+                            <div class="dialer-speed-head"><span>Speed dial</span><span>3 / 8</span></div>
+                            <div class="dialer-speed">
+                                <button type="button" class="speed-chip"><span class="sd-avatar sd-avatar-c0">JB</span><span class="speed-chip-text"><span class="speed-chip-name">Jarred Brint</span><span class="speed-chip-meta">Ext 1002</span></span><span class="sd-presence-dot is-available"></span></button>
+                                <button type="button" class="speed-chip"><span class="sd-avatar sd-avatar-c3">DB</span><span class="speed-chip-text"><span class="speed-chip-name">Dean Botha</span><span class="speed-chip-meta">Ext 1004</span></span><span class="sd-presence-dot is-available"></span></button>
+                                <button type="button" class="speed-chip"><span class="sd-avatar sd-avatar-c2">FX</span><span class="speed-chip-text"><span class="speed-chip-name">Fax</span><span class="speed-chip-meta">5550199</span></span><span class="sd-presence-dot is-unknown"></span></button>
+                            </div>
+                        </section>
+                        <section class="directory-card">
+                            <div class="directory-head">
+                                <div><div class="directory-title">Directory</div><div class="directory-sub">Call or chat with a colleague</div></div>
+                                <span class="directory-count">6 contacts</span>
+                            </div>
+                            <div class="directory-search-wrap">
+                                <i class="fas fa-search"></i>
+                                <input type="search" class="directory-search" placeholder="Number or Name…">
+                            </div>
+                            <div class="directory-grid">
+                                <article class="directory-card-item">
+                                    <div class="directory-card-head"><span class="sd-avatar sd-avatar-c0">JB</span><div><div class="directory-name">Jarred Brint</div><div class="directory-meta"><span class="sd-presence-dot is-available"></span> Ext 1002 · Available</div></div></div>
+                                    <div class="directory-actions"><button class="btn btn-primary btn-sm"><i class="fas fa-phone"></i> Call</button><a class="btn btn-secondary btn-sm" href="#"><i class="fas fa-comments"></i> Chat</a><button class="directory-pin is-pinned"><i class="fas fa-thumbtack"></i></button></div>
+                                </article>
+                                <article class="directory-card-item">
+                                    <div class="directory-card-head"><span class="sd-avatar sd-avatar-c3">DB</span><div><div class="directory-name">Dean Botha</div><div class="directory-meta"><span class="sd-presence-dot is-available"></span> Ext 1004 · Available</div></div></div>
+                                    <div class="directory-actions"><button class="btn btn-primary btn-sm"><i class="fas fa-phone"></i> Call</button><a class="btn btn-secondary btn-sm" href="#"><i class="fas fa-comments"></i> Chat</a><button class="directory-pin is-pinned"><i class="fas fa-thumbtack"></i></button></div>
+                                </article>
+                                <article class="directory-card-item">
+                                    <div class="directory-card-head"><span class="sd-avatar sd-avatar-c4">LJ</span><div><div class="directory-name">Leroy Jacobs</div><div class="directory-meta"><span class="sd-presence-dot is-on-call"></span> Ext 1007 · On call</div></div></div>
+                                    <div class="directory-actions"><button class="btn btn-primary btn-sm"><i class="fas fa-phone"></i> Call</button><a class="btn btn-secondary btn-sm" href="#"><i class="fas fa-comments"></i> Chat</a><button class="directory-pin"><i class="fas fa-thumbtack"></i></button></div>
+                                </article>
+                                <article class="directory-card-item">
+                                    <div class="directory-card-head"><span class="sd-avatar sd-avatar-c1">NM</span><div><div class="directory-name">Naledi Mokoena</div><div class="directory-meta"><span class="sd-presence-dot is-in-chat"></span> Ext 1021 · In chat</div></div></div>
+                                    <div class="directory-actions"><button class="btn btn-primary btn-sm"><i class="fas fa-phone"></i> Call</button><a class="btn btn-secondary btn-sm" href="#"><i class="fas fa-comments"></i> Chat</a><button class="directory-pin"><i class="fas fa-thumbtack"></i></button></div>
+                                </article>
+                                <article class="directory-card-item">
+                                    <div class="directory-card-head"><span class="sd-avatar sd-avatar-c2">SN</span><div><div class="directory-name">Sipho Ndlovu</div><div class="directory-meta"><span class="sd-presence-dot is-offline"></span> Ext 1010 · Offline</div></div></div>
+                                    <div class="directory-actions"><button class="btn btn-primary btn-sm"><i class="fas fa-phone"></i> Call</button><a class="btn btn-secondary btn-sm" href="#"><i class="fas fa-comments"></i> Chat</a><button class="directory-pin"><i class="fas fa-thumbtack"></i></button></div>
+                                </article>
+                                <article class="directory-card-item">
+                                    <div class="directory-card-head"><span class="sd-avatar sd-avatar-c2">FX</span><div><div class="directory-name">Fax</div><div class="directory-meta"><span class="sd-presence-dot is-unknown"></span> 5550199 · Unknown</div></div></div>
+                                    <div class="directory-actions"><button class="btn btn-primary btn-sm"><i class="fas fa-phone"></i> Call</button><a class="btn btn-secondary btn-sm" href="#"><i class="fas fa-comments"></i> Chat</a><button class="directory-pin is-pinned"><i class="fas fa-thumbtack"></i></button></div>
+                                </article>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

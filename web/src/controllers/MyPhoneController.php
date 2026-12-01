@@ -109,9 +109,9 @@ class MyPhoneController extends BaseController
         require_once dirname(__DIR__) . '/services/VoicemailService.php';
         $voicemailMessages = VoicemailService::getVoicemailMessages($ext);
 
-        $tab = trim($_GET['tab'] ?? 'history');
-        if (!in_array($tab, ['history', 'calls', 'settings', 'voicemail'], true)) {
-            $tab = 'history';
+        $tab = trim($_GET['tab'] ?? 'dialpad');
+        if (!in_array($tab, ['dialpad', 'history', 'calls', 'settings', 'voicemail'], true)) {
+            $tab = 'dialpad';
         }
 
         $filter = trim($_GET['filter'] ?? 'all');
@@ -130,6 +130,18 @@ class MyPhoneController extends BaseController
         $webrtcStatus = $ext !== '' ? ($pjsipStatuses["{$ext}-webrtc"] ?? null) : null;
         $mobileStatus = $ext !== '' ? ($pjsipStatuses["{$ext}-mob-webrtc"] ?? null) : null;
 
+        $ownStatus = 'offline';
+        foreach ([$sipStatus, $webrtcStatus, $mobileStatus] as $endpointStatus) {
+            $raw = strtolower((string) $endpointStatus);
+            if (str_contains($raw, 'in use') || str_contains($raw, 'busy')) {
+                $ownStatus = 'on_call';
+                break;
+            }
+            if (str_contains($raw, 'not in use')) {
+                $ownStatus = 'available';
+            }
+        }
+
         $page_title = t('my_phone.title');
         static::renderPage('my_phone/index', [
             'extDetails' => $extDetails,
@@ -143,6 +155,7 @@ class MyPhoneController extends BaseController
             'sipStatus' => $sipStatus,
             'webrtcStatus' => $webrtcStatus,
             'mobileStatus' => $mobileStatus,
+            'ownStatus' => $ownStatus,
             'mobileDevices' => MyPhoneRepository::getUserMobileDevices($userId),
             'voicemailMessages' => $voicemailMessages,
         ], ['title' => $page_title]);

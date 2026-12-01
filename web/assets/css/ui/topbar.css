@@ -102,6 +102,9 @@
     position: relative;
     display: flex;
     align-items: center;
+    flex: 1 1 auto;
+    min-width: 220px;
+    max-width: none;
 }
 
 .header-quick-dial-input {
@@ -111,7 +114,8 @@
     padding: 7px 14px;
     font-size: 12px;
     color: var(--text-main);
-    width: 170px;
+    width: 100%;
+    min-width: 0;
     outline: none;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -130,8 +134,9 @@
     position: absolute;
     top: calc(100% + 6px);
     left: 0;
+    width: 100%;
     min-width: 280px;
-    max-height: 260px;
+    max-height: 320px;
     overflow-y: auto;
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -140,6 +145,60 @@
     z-index: 1100;
     padding: 6px;
 }
+
+.header-autocomplete-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.header-autocomplete-item:hover,
+.header-autocomplete-item.is-active {
+    background: var(--bg-card-hover);
+}
+.sd-result-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.sd-result-text strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+}
+.sd-result-text small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+.sd-result-call {
+    flex: none;
+    color: var(--primary);
+    font-size: 12px;
+    opacity: 0.85;
+}
+.sd-presence-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-muted);
+}
+.sd-presence-dot.is-available { background: #10b981; }
+.sd-presence-dot.is-on-call { background: #f59e0b; }
+.sd-presence-dot.is-ringing { background: #f97316; }
+.sd-presence-dot.is-in-chat { background: #3b82f6; }
+.sd-presence-dot.is-paused { background: #64748b; }
+.sd-presence-dot.is-offline { background: #94a3b8; }
+.sd-presence-dot.is-unknown { background: var(--text-muted); }
 
 .header-btn-pulse {
     animation: header-btn-pulse 1.2s infinite;

@@ -88,3 +88,163 @@
 /* Voicemail settings card in the Voicemail tab: two columns, one on phones */
 .my-phone-vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (max-width: 640px) { .my-phone-vm-grid { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ */
+/* Smart dialer + directory (desktop-first)                            */
+/* ------------------------------------------------------------------ */
+.smart-dial-pane { padding: 18px; }
+.smart-dial-layout {
+    display: grid;
+    grid-template-columns: minmax(340px, 420px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+.dialer-card,
+.directory-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 18px;
+    min-width: 0;
+}
+.dialer-card { display: flex; flex-direction: column; gap: 14px; }
+.dialer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dialer-title { font-size: 16px; font-weight: 700; color: var(--text-main); }
+.dialer-own-status {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--bg-input); color: var(--text-muted);
+    font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dialer-own-status.is-available { background: rgba(16, 185, 129, 0.12); color: #10b981; }
+.dialer-own-status.is-on-call { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+.dialer-own-status.is-offline { background: var(--bg-input); color: var(--text-muted); }
+.dialer-contact { display: flex; flex-direction: column; gap: 2px; min-height: 36px; }
+.dialer-contact-name { font-size: 19px; font-weight: 700; line-height: 1.2; color: var(--text-main); }
+.dialer-contact-meta { color: var(--text-muted); font-size: 12px; }
+.dialer-number {
+    width: 100%; height: 52px;
+    border: 0; border-bottom: 1px solid var(--border-color); border-radius: 0;
+    background: transparent; color: var(--text-main);
+    font-size: 30px; font-weight: 600; letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums; padding: 4px 0 8px; outline: none;
+}
+.dialer-number::placeholder { color: var(--text-muted); font-size: 16px; font-weight: 400; letter-spacing: 0; }
+.dialer-number:focus { border-bottom-color: var(--primary); }
+.dialer-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.dialer-key {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    min-height: 64px; padding: 6px;
+    border: 1px solid var(--border-color); border-radius: 14px;
+    background: var(--bg-input); color: var(--text-main);
+    font-family: inherit; cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, transform 0.08s ease;
+}
+.dialer-key:hover { background: var(--bg-card-hover); border-color: var(--primary); }
+.dialer-key:active { transform: scale(0.97); }
+.dialer-key:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.dialer-digit { font-size: 22px; font-weight: 600; line-height: 1; }
+.dialer-letters { min-height: 10px; color: var(--text-muted); font-size: 8.5px; font-weight: 600; letter-spacing: 0.12em; }
+.dialer-actions { display: grid; grid-template-columns: minmax(0, 1fr) 56px; gap: 10px; }
+.dialer-call {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; border: 0; border-radius: 14px;
+    background: #10b981; color: #052e21;
+    font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.dialer-call:hover { background: #34d399; }
+.dialer-call:disabled { opacity: 0.45; cursor: not-allowed; }
+.dialer-back {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 52px; border: 1px solid var(--border-color); border-radius: 14px;
+    background: var(--bg-input); color: var(--text-muted); font-size: 16px; cursor: pointer;
+}
+.dialer-back:hover { color: var(--text-main); border-color: var(--primary); }
+.dialer-speed-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    color: var(--text-muted); font-size: 10.5px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+}
+.dialer-speed { display: flex; flex-wrap: wrap; gap: 8px; }
+.dialer-speed-empty { color: var(--text-muted); font-size: 12px; }
+.speed-chip {
+    display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+    padding: 6px 10px; border: 1px solid var(--border-color); border-radius: 10px;
+    background: var(--bg-input); color: inherit; font-family: inherit; font-size: 12px;
+    cursor: pointer; text-align: left;
+}
+.speed-chip:hover { border-color: var(--primary); }
+.speed-chip .sd-avatar { width: 24px; height: 24px; font-size: 9px; }
+.speed-chip-text { display: flex; flex-direction: column; min-width: 0; }
+.speed-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text-main); }
+.speed-chip-meta { color: var(--text-muted); font-size: 10px; }
+
+.directory-card { display: flex; flex-direction: column; gap: 14px; }
+.directory-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.directory-title { font-size: 18px; font-weight: 700; color: var(--text-main); }
+.directory-sub { margin-top: 2px; color: var(--text-muted); font-size: 12px; }
+.directory-count { color: var(--text-muted); font-size: 11px; white-space: nowrap; }
+.directory-search-wrap { position: relative; }
+.directory-search-wrap > i {
+    position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+    color: var(--text-muted); font-size: 12px; pointer-events: none;
+}
+.directory-search {
+    width: 100%; height: 42px; padding-left: 35px;
+    border: 1px solid var(--border-color); border-radius: 10px;
+    background: var(--bg-input); color: var(--text-main);
+    font-family: inherit; font-size: 16px; outline: none;
+}
+.directory-search:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow); }
+.directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.directory-card-item {
+    display: flex; flex-direction: column; gap: 8px; min-width: 0;
+    padding: 12px; border: 1px solid var(--border-color); border-radius: 12px;
+    background: var(--bg-input);
+}
+.directory-card-head { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.sd-avatar {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(16, 185, 129, 0.14); color: #10b981;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+}
+.sd-avatar-c1 { background: rgba(139, 92, 246, 0.16); color: #8b5cf6; }
+.sd-avatar-c2 { background: rgba(245, 158, 11, 0.16); color: #d97706; }
+.sd-avatar-c3 { background: rgba(59, 130, 246, 0.16); color: #3b82f6; }
+.sd-avatar-c4 { background: rgba(244, 63, 94, 0.16); color: #e11d48; }
+.directory-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-main); font-size: 13.5px; font-weight: 600; }
+.directory-meta { display: flex; align-items: center; gap: 5px; color: var(--text-muted); font-size: 11px; }
+.directory-actions { display: flex; align-items: center; gap: 6px; margin-top: auto; }
+.directory-actions .btn { flex: 1 1 auto; justify-content: center; }
+.directory-pin {
+    flex: none; width: 34px; height: 32px;
+    border: 1px solid var(--border-color); border-radius: 8px;
+    background: transparent; color: var(--text-muted); cursor: pointer;
+}
+.directory-pin:hover { border-color: var(--primary); color: var(--text-main); }
+.directory-pin.is-pinned { border-color: #f59e0b; color: #f59e0b; }
+.directory-loading,
+.directory-empty {
+    grid-column: 1 / -1; padding: 26px 16px; text-align: center;
+    color: var(--text-muted); font-size: 12px;
+}
+@media (max-width: 1200px) {
+    .smart-dial-layout { grid-template-columns: minmax(320px, 380px) minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+    .smart-dial-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Directory action buttons: compact, readable on the dark wallboard theme. */
+.directory-actions .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-width: 0; height: 32px; padding: 0 8px; border-radius: 8px;
+    font-family: inherit; font-size: 11.5px; font-weight: 600;
+    white-space: nowrap; overflow: hidden;
+}
+.directory-actions .btn i { font-size: 10px; }
+.directory-actions .btn-primary { background: #10b981; border-color: #10b981; color: #052e21; }
+.directory-actions .btn-primary:hover { background: #34d399; border-color: #34d399; }
+.directory-actions .btn-secondary { background: var(--bg-card); border-color: var(--border-color); color: var(--text-main); }
+.directory-actions .btn-secondary:hover { border-color: var(--primary); color: var(--text-main); }

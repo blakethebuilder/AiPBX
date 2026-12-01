@@ -1398,40 +1398,36 @@ function headerHideVideo() {
 // 7. AUTOCOMPLETE & QUICK DIAL INPUT
 // =========================================================================
 
+let headerQuickDialSearchTimer = null;
+
 function handleHeaderQuickDialInput(val) {
     const dropdown = document.getElementById("header-autocomplete-dropdown");
     if (!dropdown) return;
 
-    val = val.trim().toLowerCase();
-    if (!val || !window.SYSTEM_EXTENSIONS || !window.SYSTEM_EXTENSIONS.length) {
+    const query = String(val || "").trim();
+    if (query === "") {
         dropdown.style.display = "none";
+        dropdown.innerHTML = "";
         return;
     }
 
-    const matches = window.SYSTEM_EXTENSIONS.filter(item => {
-        const extMatch = item.extension && item.extension.toLowerCase().includes(val);
-        const nameMatch = item.full_name && item.full_name.toLowerCase().includes(val);
-        return extMatch || nameMatch;
-    }).slice(0, 8);
-
-    if (matches.length === 0) {
-        dropdown.style.display = "none";
-        return;
+    if (headerQuickDialSearchTimer) {
+        clearTimeout(headerQuickDialSearchTimer);
     }
-
-    selectedAutocompleteIndex = -1;
-    let html = "";
-    matches.forEach((item) => {
-        const safeName = escapeHtml(item.full_name);
-        const safeExt = escapeJsAttr(item.extension);
-        html += `<div class="header-autocomplete-item" data-ext="${safeExt}" onclick="selectHeaderAutocomplete('${safeExt}')">
-            <strong>${safeName}</strong>
-            <span>${safeExt}</span>
-        </div>`;
-    });
-
-    dropdown.innerHTML = html;
-    dropdown.style.display = "block";
+    headerQuickDialSearchTimer = setTimeout(function () {
+        if (!window.SmartDial) return;
+        window.SmartDial.search(query).then(function (contacts) {
+            const input = document.getElementById("header-quick-dial-input");
+            // The input may have changed while the request was in flight.
+            if (!input || input.value.trim() !== query) return;
+            selectedAutocompleteIndex = -1;
+            window.SmartDial.renderAutocomplete(dropdown, contacts.slice(0, 8), function (contact) {
+                selectHeaderAutocomplete(contact.extension || contact.number);
+            });
+        }).catch(function () {
+            dropdown.style.display = "none";
+        });
+    }, 220);
 }
 
 function selectHeaderAutocomplete(ext) {

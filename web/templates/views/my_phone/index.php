@@ -100,6 +100,7 @@ if ($isFaxUser && ($currentTab ?? '') === 'voicemail') {
         <!-- 3. Tab navigation buttons -->
         <?php
         $myPhoneTabs = [
+            'dialpad' => ['label' => t('my_phone.tab_dialpad'), 'icon' => 'fa-th'],
             'history' => ['label' => t('my_phone.tab_history'), 'icon' => 'fa-history', 'badge' => (string) count($calls)],
             'calls' => ['label' => t('my_phone.tab_calls'), 'icon' => 'fa-phone-alt'] + (($isDnd || $hasActiveCf) ? ['badge_html' => '<i class="fas fa-check"></i> ' . htmlspecialchars(t('common.active')), 'badge_class' => 'badge-warning'] : []),
             'settings' => ['label' => t('my_phone.tab_settings'), 'icon' => 'fa-sliders-h'],
@@ -109,6 +110,90 @@ if ($isFaxUser && ($currentTab ?? '') === 'voicemail') {
         }
         echo uiTabs($myPhoneTabs, $currentTab);
         ?>
+
+        <!-- TAB 0: DIALPAD + DIRECTORY (desktop-first) -->
+        <div id="tab-pane-dialpad" class="card smart-dial-pane" data-tab-pane="dialpad"<?php echo $currentTab === 'dialpad' ? '' : ' hidden'; ?>>
+            <?php
+            $ownStatusLabel = match ($ownStatus ?? 'offline') {
+                'available' => t('smart_dial.status_available'),
+                'on_call' => t('smart_dial.status_on_call'),
+                default => t('smart_dial.status_offline'),
+            };
+            $ownStatusClass = 'is-' . str_replace('_', '-', (string) ($ownStatus ?? 'offline'));
+            ?>
+            <div class="smart-dial-layout">
+                <section class="dialer-card" aria-label="<?php echo htmlspecialchars(t('my_phone.tab_dialpad')); ?>">
+                    <div class="dialer-head">
+                        <div class="dialer-title"><?php echo t('smart_dial.dialer_title'); ?></div>
+                        <span class="dialer-own-status <?php echo htmlspecialchars($ownStatusClass); ?>" id="dialerOwnStatus">
+                            <span class="sd-presence-dot <?php echo htmlspecialchars($ownStatusClass); ?>"></span>
+                            <?php echo htmlspecialchars($ownStatusLabel); ?>
+                        </span>
+                    </div>
+
+                    <div class="dialer-contact" id="dialerContact" hidden>
+                        <div class="dialer-contact-name" id="dialerContactName"></div>
+                        <div class="dialer-contact-meta" id="dialerContactMeta"></div>
+                    </div>
+
+                    <input type="tel" id="dialerNumber" class="dialer-number" inputmode="tel" autocomplete="off"
+                           placeholder="<?php echo htmlspecialchars(t('smart_dial.number_placeholder')); ?>"
+                           aria-label="<?php echo htmlspecialchars(t('smart_dial.number_placeholder')); ?>">
+
+                    <div class="dialer-keys" role="group" aria-label="<?php echo htmlspecialchars(t('smart_dial.keypad')); ?>">
+                        <?php
+                        $dialerKeys = [
+                            ['1', ''], ['2', 'ABC'], ['3', 'DEF'],
+                            ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
+                            ['7', 'PQRS'], ['8', 'TUV'], ['9', 'WXYZ'],
+                            ['*', ''], ['0', '+'], ['#', ''],
+                        ];
+                        foreach ($dialerKeys as [$digit, $letters]): ?>
+                            <button type="button" class="dialer-key" data-key="<?php echo htmlspecialchars($digit); ?>">
+                                <span class="dialer-digit"><?php echo htmlspecialchars($digit); ?></span>
+                                <span class="dialer-letters"><?php echo htmlspecialchars($letters); ?></span>
+                            </button>
+                        <?php endforeach; ?>
+                    </div>
+
+                    <div class="dialer-actions">
+                        <button type="button" class="dialer-call" id="dialerCall">
+                            <i class="fas fa-phone" aria-hidden="true"></i> <?php echo t('smart_dial.call'); ?>
+                        </button>
+                        <button type="button" class="dialer-back" id="dialerBackspace" title="<?php echo htmlspecialchars(t('smart_dial.backspace')); ?>" aria-label="<?php echo htmlspecialchars(t('smart_dial.backspace')); ?>">
+                            <i class="fas fa-delete-left" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="dialer-speed-head">
+                        <span><?php echo t('smart_dial.speed_dial'); ?></span>
+                        <span id="dialerSpeedCount"></span>
+                    </div>
+                    <div class="dialer-speed" id="dialerSpeedDials">
+                        <span class="dialer-speed-empty"><?php echo t('smart_dial.speed_empty'); ?></span>
+                    </div>
+                </section>
+
+                <section class="directory-card" aria-label="<?php echo htmlspecialchars(t('smart_dial.directory')); ?>">
+                    <div class="directory-head">
+                        <div>
+                            <div class="directory-title"><?php echo t('smart_dial.directory'); ?></div>
+                            <div class="directory-sub"><?php echo t('smart_dial.directory_sub'); ?></div>
+                        </div>
+                        <span class="directory-count" id="directoryCount"></span>
+                    </div>
+                    <div class="directory-search-wrap">
+                        <i class="fas fa-search" aria-hidden="true"></i>
+                        <input type="search" id="directorySearch" class="form-control directory-search"
+                               placeholder="<?php echo htmlspecialchars(t('smart_dial.search_placeholder')); ?>"
+                               aria-label="<?php echo htmlspecialchars(t('smart_dial.search_placeholder')); ?>" autocomplete="off">
+                    </div>
+                    <div class="directory-grid" id="directoryCards">
+                        <div class="directory-loading"><?php echo t('smart_dial.loading'); ?></div>
+                    </div>
+                </section>
+            </div>
+        </div>
 
         <!-- TAB 1: MY CALL HISTORY (wide & modern data table) -->
         <div id="tab-pane-history" class="card" data-tab-pane="history"<?php echo $currentTab === 'history' ? '' : ' hidden'; ?>>
